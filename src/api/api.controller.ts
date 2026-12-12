@@ -7,22 +7,21 @@ export class ApiController {
     private readonly apiService = new ApiService();
     private methods='';
     @Get('/execute') 
-    async checkApi(): Promise<string> {
-        const dto:ApiDto={ 
-            method: HttpMethod.GET, 
-            url: 'https://jsonplaceholder.typicode.com/posts/1' 
-        };
-        this.apiService.parseMethods(dto);
-        this.apiService.requestApi();
-        return 'API is working1!' ;        
-
+    checkGetApi(): string {
+        return 'GET is working!' ;
     }
+    // async checkApi(): Promise<string> {
+    //     const dto:ApiDto={ 
+    //         method: HttpMethod.GET, 
+    //         url: 'https://jsonplaceholder.typicode.com/posts/1',
+    //     };
+    //     this.apiService.parseMethods(dto);
+    //     this.apiService.requestApi();
+    //     return 'API GET is working1!' ;
+    // }
     @Post('/execute')
-    getData(@Body() dto:ApiDto): string {
-        const { method } = dto;
-        this.methods=method;
-        this.apiService.parseMethods(dto);
-        this.logger.log(`Received request with method: ${this.methods}`);
-        return 'Hello from the API!';
+    getData(@Body() dto:string ): string {
+        this.logger.log(`Received request: ${JSON.stringify(dto)}`);
+        return 'Post is working!\n Body:' + JSON.stringify(dto);
     }
 }
